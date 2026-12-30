@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>加拿大积分值多少钱？| Canadian Points Value in CAD</title>
+<meta name="description" content="Aeroplan、Amex MR、RBC Avion 等加拿大航空里程与银行积分，每分相当于多少加币？目标价值 vs 保底价值，附积分组合计算器。">
+<style>
+  :root{
+    --ink:#14213d; --ink2:#1f3357; --bg:#f6f7f9; --card:#ffffff;
+    --text:#1c2430; --muted:#5b6774; --line:#e3e7ee;
+    --accent:#c8102e; --accent2:#0b6e4f; --gold:#e8a317;
+    --radius:14px; --shadow:0 2px 14px rgba(20,33,61,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+  a{color:#0b5cad;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  header{background:linear-gradient(150deg,#0d1830 0%,var(--ink) 55%,#27436e 100%);color:#fff;padding:56px 0 44px}
+  header .kicker{letter-spacing:.18em;font-size:12px;text-transform:uppercase;color:#f2b8c1;font-weight:700}
+  header h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:10px 0 12px;font-weight:800}
+  header h1 .cad{color:var(--gold)}
+  header p.lead{color:#d7e0ef;max-width:720px;font-size:16px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:14px 18px;min-width:160px}
+  .hero-stat .v{font-size:26px;font-weight:800;color:#fff}
+  .hero-stat .v small{font-size:14px;color:var(--gold)}
+  .hero-stat .k{font-size:12.5px;color:#b9c6dc}
+  .updated{margin-top:20px;font-size:13px;color:#9fb0ca}
+
+  /* ---------- Sections ---------- */
+  section{padding:38px 0 6px}
+  h2{font-size:24px;font-weight:800;color:var(--ink);margin-bottom:6px}
+  h2 .en{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .sub{color:var(--muted);font-size:14.5px;max-width:760px;margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+  .explain h3{font-size:17px;margin-bottom:8px;color:var(--ink)}
+  .explain p{font-size:14.5px;color:#37424f}
+  .explain .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:99px;margin-bottom:10px}
+  .tag-target{background:#e6f4ec;color:var(--accent2)}
+  .tag-floor{background:#fdeef0;color:var(--accent)}
+  .explain ul{margin:10px 0 0 18px;font-size:14px;color:#37424f}
+
+  /* ---------- Calculator ---------- */
+  .calc-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:start}
+  @media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
+  .calc-row{display:grid;grid-template-columns:1fr 150px 128px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .calc-row:last-child{border-bottom:none}
+  .calc-row .pname{font-weight:600;font-size:14.5px}
+  .calc-row .pname small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .calc-row input{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:15px;text-align:right;font-variant-numeric:tabular-nums;background:#fbfcfd}
+  .calc-row input:focus{outline:2px solid #bcd3f2;border-color:#7aa7dd;background:#fff}
+  .calc-row .pval{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+  .calc-row .pval b{color:var(--accent2);font-size:15.5px}
+  .calc-row .pval span{display:block;color:var(--muted);font-size:12px}
+  @media(max-width:560px){
+    .calc-row{grid-template-columns:1fr 118px}
+    .calc-row .pval{grid-column:1/-1;text-align:right}
+  }
+  .total-box{position:sticky;top:18px;background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .total-box .k{font-size:13px;color:#b9c6dc;letter-spacing:.05em}
+  .total-box .big{font-size:38px;font-weight:800;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .total-box .big small{font-size:16px;color:var(--gold)}
+  .total-box .floor-line{font-size:14.5px;color:#d7e0ef;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+  .total-box .floor-line b{color:#fff;font-variant-numeric:tabular-nums}
+  .total-box .note{font-size:12.5px;color:#9fb0ca;margin-top:12px}
+  .btn{display:inline-block;margin-top:16px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:9px;padding:8px 16px;font-size:13.5px;cursor:pointer}
+  .btn:hover{background:rgba(255,255,255,.12)}
+
+  /* ---------- Chart ---------- */
+  .chart-row{display:grid;grid-template-columns:190px 1fr 86px;gap:12px;align-items:center;padding:5px 0;font-size:13.5px}
+  .chart-row .cname{text-align:right;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-track{position:relative;height:20px;background:#eef1f6;border-radius:6px}
+  .bar{position:absolute;left:0;top:0;height:100%;border-radius:6px;background:linear-gradient(90deg,#27436e,#3d68a8);min-width:3px;transition:width .5s ease}
+  .bar.top{background:linear-gradient(90deg,#8f0b21,var(--accent))}
+  .bar.fixed{background:linear-gradient(90deg,#8a94a6,#aeb7c6)}
+  .floor-mark{position:absolute;top:-3px;width:3px;height:26px;background:var(--gold);border-radius:2px}
+  .chart-row .cval{font-variant-numeric:tabular-nums;color:var(--muted)}
+  .chart-row .cval b{color:var(--text)}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:var(--muted);margin-top:14px}
+  .sw{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  @media(max-width:560px){.chart-row{grid-template-columns:118px 1fr 74px}.chart-row .cname{font-size:12.5px}}
+
+  /* ---------- Table ---------- */
+  .table-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .table-tools input[type=search]{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;background:#fff}
+  .table-tools select{padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14.5px;background:#fff}
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:880px;font-size:14px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--ink);color:#fff;font-size:13px;white-space:nowrap;cursor:pointer;user-select:none}
+  th:hover{background:var(--ink2)}
+  th .arrow{color:var(--gold);font-size:11px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td .prog{font-weight:700;color:var(--ink)}
+  td .range{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .cat{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:#eef2f8;color:#33507e;white-space:nowrap}
+  .cpp{font-weight:800;color:var(--accent2);font-size:15px}
+  .cpp.low{color:#8a94a6}
+  td .best{font-size:13px}
+  td .avoid{display:block;color:#a33;font-size:12.5px;margin-top:3px}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f7f9fc}
+
+  /* ---------- Methodology / footer ---------- */
+  .method p,.method li{font-size:14.5px;color:#37424f}
+  .method ul{margin:10px 0 10px 20px}
+  .sources{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  @media(max-width:760px){.sources{grid-template-columns:1fr}}
+  .source{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:#fbfcfd}
+  .source .sname{font-weight:700;color:var(--ink)}
+  .source .sdate{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+  .source p{font-size:13.5px;color:#37424f}
+  footer{margin-top:44px;background:var(--ink);color:#b9c6dc;padding:30px 0 38px;font-size:13.5px}
+  footer .disc{max-width:820px}
+  footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Canadian Points Valuation · 加拿大积分估值</div>
+    <h1>你的积分，相当于多少<span class="cad">加币</span>？</h1>
+    <p class="lead">Aeroplan、Amex Membership Rewards、RBC Avion……加拿大有十几种主流积分计划，每一分值多少钱差别能有 20 倍。这里用统一口径（加币分/分，¢ CAD per point）把它们排在一起，并帮你算出自己全部积分的组合价值。</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="v">2.0<small>¢</small></div><div class="k">最高目标价值 · Amex MR / Aeroplan</div></div>
+      <div class="hero-stat"><div class="v">100,000<small> 分</small></div><div class="k">Aeroplan ≈ $2,000 加币（用得好）</div></div>
+      <div class="hero-stat"><div class="v">15<small> 个计划</small></div><div class="k">航空 · 银行可转 · 固定价值 · 酒店 · 零售</div></div>
+    </div>
+    <p class="updated">估值更新于 2026-12-30 · 数据来源见页面底部「方法与来源」</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 概念说明 ===== -->
+  <section id="concepts">
+    <h2>先分清两个价 <span class="en">Target value vs. floor value</span></h2>
+    <p class="sub">同一分积分，换法不同，价值可以差一倍。所以每个计划我们给两个数字：用得好的「目标价值」，和随便换也至少值多少的「保底价值」。</p>
+    <div class="two-col">
+      <div class="card explain">
+        <span class="tag tag-target">目标价值 TARGET</span>
+        <h3>认真兑换时，一分能换出多少钱</h3>
+        <p>指把积分用在最划算的场景时（通常是转给航空公司换商务舱里程票）能实现的典型价值。例如 Aeroplan 目标价值 2.0¢：100,000 分换一张伙伴航司商务舱，往往相当于 $2,000 以上的现金票价。</p>
+        <ul>
+          <li>适合判断「值不值得攒这个分」和「刷卡返分率到底多高」</li>
+          <li>需要灵活日期、提前规划，热门航线要抢票</li>
+          <li>是估算值，不是保证能换到的价格</li>
+        </ul>
+      </div>
+      <div class="card explain">
+        <span class="tag tag-floor">保底价值 FLOOR</span>
+        <h3>最省事的换法，至少值多少钱</h3>
+        <p>指不做任何功课、最容易的兑换方式（账单抵扣、固定比例换旅行/购物）能拿到的价值。例如 Amex MR 直接抵账单是 1.0¢，Aeroplan 换礼品卡大约也是 1.0¢ 上下。</p>
+        <ul>
+          <li>适合当「现金等价物」下限：低于这个价卖分/换东西就亏了</li>
+          <li>固定价值计划（如 Scene+、PC Optimum）目标 = 保底，没有上浮空间</li>
+          <li>如果保底和目标差很多，说明这个分「会用才值钱」</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:16px">为什么各家估值网站数字不完全一样？因为估值本质是「典型兑换场景的平均」，取决于假设的航线、舱位、现金票价和税费处理方式。下面表格取三家加拿大主流估值来源的共识中位，区间较大的计划标注了范围。</p>
+  </section>
+
+  <!-- ===== 计算器 ===== -->
+  <section id="calculator">
+    <h2>我的积分组合值多少钱 <span class="en">Portfolio calculator</span></h2>
+    <p class="sub">填入你在每个计划里的积分余额（没有的留空），右边实时汇总目标价值与保底价值。输入只保存在你自己浏览器的 localStorage 里，不会上传。</p>
+    <div class="calc-grid">
+      <div class="card" id="calcList" aria-label="各计划积分余额输入"></div>
+      <div class="total-box">
+        <div class="k">组合总价值 · 按目标价值</div>
+        <div class="big"><small>$</small><span id="totalTarget">0</span></div>
+        <div class="k" id="totalPoints">共 0 分</div>
+        <div class="floor-line">按保底价值至少值 <b>$<span id="totalFloor">0</span></b></div>
+        <p class="note">目标价值假设你把可转分/里程用在高价值兑换上；保底价值是全部按最省事换法折现的下限。真实能换到的金额在两者之间，取决于航线与日期灵活性。</p>
+        <button class="btn" id="clearBtn" type="button">清空全部输入</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 图表 ===== -->
+  <section id="chart">
+    <h2>每分价值一览 <span class="en">Cents per point (CAD)</span></h2>
+    <p class="sub">条形长度 = 目标价值（¢/分）；金色竖线 = 保底价值。两者距离越远，这个分越「吃技术」。</p>
+    <div class="card">
+      <div id="chartRows"></div>
+      <div class="chart-legend">
+        <span><span class="sw" style="background:#c8102e"></span>最高档（2.0¢）</span>
+        <span><span class="sw" style="background:#3d68a8"></span>可浮动价值</span>
+        <span><span class="sw" style="background:#aeb7c6"></span>固定价值</span>
+        <span><span class="sw" style="background:#e8a317;width:4px"></span>保底价值</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 表格 ===== -->
+  <section id="table">
+    <h2>全部计划明细 <span class="en">All programs</span></h2>
+    <p class="sub">点击表头可排序；可按名称搜索、按类别筛选。「1 万分 / 10 万分价值」按目标价值计算。</p>
+    <div class="table-tools">
+      <input type="search" id="searchInput" placeholder="搜索计划名称，如 Aeroplan、Avion、Scene…" aria-label="搜索计划">
+      <select id="catFilter" aria-label="按类别筛选">
+        <option value="">全部类别</option>
+        <option>航空</option>
+        <option>银行可转</option>
+        <option>固定价值</option>
+        <option>酒店</option>
+        <option>零售</option>
+      </select>
+    </div>
+    <div class="table-scroll">
+      <table id="progTable">
+        <thead>
+          <tr>
+            <th data-key="name">计划 Program</th>
+            <th data-key="cat">类别</th>
+            <th data-key="target" class="num">目标价值 ¢/分</th>
+            <th data-key="floor" class="num">保底 ¢/分</th>
+            <th data-key="v10k" class="num">1 万分 ≈</th>
+            <th data-key="v100k" class="num">10 万分 ≈</th>
+            <th>最佳用法 / 避坑</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 方法与来源 ===== -->
+  <section id="methodology" class="method">
+    <h2>方法与来源 <span class="en">Methodology &amp; sources</span></h2>
+    <div class="card">
+      <p>本页估值综合以下三家加拿大积分估值来源，取共识中位；各来源口径略有差异（是否含税费、假设的兑换场景），所以个别计划标注了区间。所有数字均为 <b>2026-12-30 时点的估算值</b>，计划规则、兑换表和转分比例随时可能调整。</p>
+      <ul>
+        <li><b>目标价值</b>：典型高价值兑换（以商务舱里程票、转分伙伴兑换为主）实现的每分加币价值。</li>
+        <li><b>保底价值</b>：最省事兑换（账单抵扣、固定比例旅行/购物兑换）的每分价值；固定价值计划两者相同。</li>
+        <li>酒店与零售计划（Marriott、Hilton、PC Optimum）按其典型兑换折算为加币分。</li>
+      </ul>
+      <div class="sources">
+        <div class="source">
+          <div class="sname">Prince of Travel</div>
+          <div class="sdate">Quarterly Valuation Updates · Q2 2026</div>
+          <p>加拿大最具影响力的积分媒体之一，按季度更新各计划估值。</p>
+          <p><a href="https://princeoftravel.com/guides/quarterly-valuation-updates/" target="_blank" rel="noopener">princeoftravel.com →</a></p>
+        </div>
+        <div class="source">
+          <div class="sname">Milesopedia</div>
+          <div class="sdate">Points &amp; Miles Value in Canada · 更新于 2026-11-03</div>
+          <p>加拿大积分百科，覆盖银行、航空、酒店与零售计划的估值表。</p>
+          <p><a href="https://milesopedia.com/en/points-miles-value-canada/" target="_blank" rel="noopener">milesopedia.com →</a></p>
+        </div>
+        <div class="source">
+          <div class="sname">The Points Standard</div>
+          <div class="sdate">Points Standard Index · Dec 2026</div>
+          <p>以指数形式追踪主要计划估值变化的独立估值来源。</p>
+          <p><a href="https://thepointsstandard.com/valuations" target="_blank" rel="noopener">thepointsstandard.com →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="disc"><b>免责声明 Disclaimer：</b>本页所有估值均为基于公开来源的估算，仅供教育与参考，不构成财务建议。积分的实际价值取决于你的兑换方式、航线、日期与计划规则变化；兑换前请以各计划官网的最新条款为准。积分不是现金，计划方有权调整兑换表、转分比例或终止计划。</p>
+    <p style="margin-top:14px">aeroplan-tools · 加拿大积分估值 · 更新于 2026-12-30</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ===== 数据：target/floor 单位为加币分 (¢ CAD) ===== */
+var PROGRAMS = [
+  { id:"amex-mr", name:"Amex Membership Rewards", cat:"银行可转", target:2.0, floor:1.0, range:"1.7–2.2",
+    best:"1:1 转 Aeroplan / British Airways Avios 换商务舱", avoid:"避免：直接抵账单（仅 1.0¢）" },
+  { id:"aeroplan", name:"Aeroplan（Air Canada）", cat:"航空", target:2.0, floor:1.0, range:"",
+    best:"伙伴航司商务舱里程票（ANA、长荣、汉莎等）", avoid:"避免：换礼品卡/商品（约 1.0¢ 甚至更低）" },
+  { id:"rbc-avion", name:"RBC Avion（Elite）", cat:"银行可转", target:1.8, floor:1.0, range:"1.6–2.0，兑换表最高 2.33",
+    best:"Air Travel Redemption Schedule 固定兑换表，或转 Avios/Asia Miles", avoid:"注意：ION / ION+ 单独持有仅约 0.58¢，需配 Avion Elite 卡才能高价值使用" },
+  { id:"avios", name:"British Airways Avios", cat:"航空", target:1.8, floor:0.9, range:"1.6–2.0",
+    best:"短途航线、美航/阿拉斯加伙伴票，淡季商务舱", avoid:"避免：英航长途高额燃油附加费航线" },
+  { id:"asia-miles", name:"Asia Miles（Cathay 国泰）", cat:"航空", target:1.5, floor:0.8, range:"",
+    best:"国泰及伙伴商务舱、超长途航线", avoid:"避免：换商品/礼品卡" },
+  { id:"viporter", name:"Porter VIPorter", cat:"航空", target:1.5, floor:0.8, range:"",
+    best:"Porter 自营航线，促销期兑换更划算", avoid:"避免：低票价时段硬换（现金买更便宜）" },
+  { id:"aventura", name:"CIBC Aventura", cat:"银行可转", target:1.25, floor:0.8, range:"",
+    best:"Aventura 旅行兑换表订机票", avoid:"避免：换商品/礼品卡" },
+  { id:"scene", name:"Scene+（Scotiabank）", cat:"固定价值", target:1.0, floor:1.0, range:"固定",
+    best:"抵扣旅行消费或 Sobeys 系超市购物，1 分 = 1¢", avoid:"无上浮空间，不必囤积" },
+  { id:"westjet", name:"WestJet Rewards", cat:"固定价值", target:1.0, floor:1.0, range:"固定",
+    best:"直接抵扣 WestJet 机票，1 分 = 1¢", avoid:"无上浮空间" },
+  { id:"nbc", name:"National Bank Rewards", cat:"固定价值", target:1.0, floor:1.0, range:"",
+    best:"旅行兑换约 1.0¢/分", avoid:"避免：低比例商品兑换" },
+  { id:"bonvoy", name:"Marriott Bonvoy", cat:"酒店", target:0.8, floor:0.5, range:"",
+    best:"住五付四、转航空里程（60,000 分 → 25,000 里程）", avoid:"避免：直接换低端酒店的低价值夜晚" },
+  { id:"bmo", name:"BMO Rewards", cat:"固定价值", target:0.67, floor:0.5, range:"",
+    best:"通过 BMO 旅行平台订旅行（0.67¢）", avoid:"避免：账单抵扣/商品（更低）" },
+  { id:"td", name:"TD Rewards", cat:"固定价值", target:0.5, floor:0.4, range:"",
+    best:"Expedia For TD 订旅行：200 分 = $1（0.5¢）", avoid:"避免：Amazon 购物等低比例兑换" },
+  { id:"hilton", name:"Hilton Honors", cat:"酒店", target:0.5, floor:0.3, range:"约数（加币）",
+    best:"住五付四、旺季高价酒店夜晚", avoid:"避免：换低价酒店或转里程" },
+  { id:"pcoptimum", name:"PC Optimum", cat:"零售", target:0.1, floor:0.1, range:"固定",
+    best:"Shoppers / Loblaws 购物：10,000 分 = $10", avoid:"积分膨胀期（Bonus Redemption）用更划算" }
+];
+
+var LS_KEY = "aeroplan-tools-balances-v1";
+var balances = {};
+try { balances = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { balances = {}; }
+
+function fmtMoney(n){
+  return n.toLocaleString("en-CA",{minimumFractionDigits:0,maximumFractionDigits:0});
+}
+function fmtMoney2(n){
+  return n.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fmtPts(n){ return n.toLocaleString("en-CA"); }
+
+/* ===== 计算器 ===== */
+var calcList = document.getElementById("calcList");
+PROGRAMS.forEach(function(p){
+  var row = document.createElement("div");
+  row.className = "calc-row";
+  var saved = balances[p.id] ? String(balances[p.id]) : "";
+  row.innerHTML =
+    '<label class="pname" for="in-' + p.id + '">' + p.name +
+      '<small>目标 ' + p.target.toFixed(2).replace(/0$/,"") + '¢ · 保底 ' + p.floor.toFixed(2).replace(/0$/,"") + '¢ /分</small></label>' +
+    '<input id="in-' + p.id + '" type="number" inputmode="numeric" min="0" step="any" placeholder="0" value="' + saved + '" aria-label="' + p.name + ' 积分余额">' +
+    '<div class="pval"><b id="val-' + p.id + '">$0</b><span id="flr-' + p.id + '">保底 $0</span></div>';
+  calcList.appendChild(row);
+});
+
+function recalc(){
+  var totalT = 0, totalF = 0, totalP = 0;
+  PROGRAMS.forEach(function(p){
+    var input = document.getElementById("in-" + p.id);
+    var pts = parseFloat(input.value);
+    if (isNaN(pts) || pts < 0) pts = 0;
+    balances[p.id] = pts;
+    var vt = pts * p.target / 100, vf = pts * p.floor / 100;
+    totalT += vt; totalF += vf; totalP += pts;
+    document.getElementById("val-" + p.id).textContent = "$" + fmtMoney(vt);
+    document.getElementById("flr-" + p.id).textContent = "保底 $" + fmtMoney(vf);
+  });
+  document.getElementById("totalTarget").textContent = fmtMoney(totalT);
+  document.getElementById("totalFloor").textContent = fmtMoney(totalF);
+  document.getElementById("totalPoints").textContent = "共 " + fmtPts(totalP) + " 分（" +
+    PROGRAMS.filter(function(p){ return balances[p.id] > 0; }).length + " 个计划）";
+  try { localStorage.setItem(LS_KEY, JSON.stringify(balances)); } catch (e) {}
+}
+calcList.addEventListener("input", recalc);
+document.getElementById("clearBtn").addEventListener("click", function(){
+  PROGRAMS.forEach(function(p){ document.getElementById("in-" + p.id).value = ""; });
+  recalc();
+});
+recalc();
+
+/* ===== 条形图 ===== */
+var chartRows = document.getElementById("chartRows");
+var maxCpp = Math.max.apply(null, PROGRAMS.map(function(p){ return p.target; }));
+PROGRAMS.slice().sort(function(a,b){ return b.target - a.target; }).forEach(function(p){
+  var row = document.createElement("div");
+  row.className = "chart-row";
+  var barCls = p.target >= 2.0 ? "bar top" : (p.target === p.floor ? "bar fixed" : "bar");
+  row.innerHTML =
+    '<div class="cname" title="' + p.name + '">' + p.name + '</div>' +
+    '<div class="bar-track"><div class="' + barCls + '" style="width:' + (p.target / maxCpp * 100) + '%"></div>' +
+    '<div class="floor-mark" style="left:calc(' + (p.floor / maxCpp * 100) + '% - 1px)" title="保底 ' + p.floor + '¢"></div></div>' +
+    '<div class="cval"><b>' + p.target.toFixed(2).replace(/0$/,"") + '¢</b> / 保底 ' + p.floor.toFixed(2).replace(/0$/,"") + '¢</div>';
+  chartRows.appendChild(row);
+});
+
+/* ===== 表格：搜索 / 筛选 / 排序 ===== */
+var sortKey = "target", sortAsc = false;
+var tbody = document.getElementById("tableBody");
+var searchInput = document.getElementById("searchInput");
+var catFilter = document.getElementById("catFilter");
+
+function rowValue(p, key){
+  if (key === "v10k") return p.target * 100;
+  if (key === "v100k") return p.target * 1000;
+  return p[key];
+}
+function renderTable(){
+  var q = searchInput.value.trim().toLowerCase();
+  var cat = catFilter.value;
+  var rows = PROGRAMS.filter(function(p){
+    return (!cat || p.cat === cat) && (!q || p.name.toLowerCase().indexOf(q) !== -1);
+  });
+  rows.sort(function(a,b){
+    var va = rowValue(a, sortKey), vb = rowValue(b, sortKey);
+    if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    return sortAsc ? va - vb : vb - va;
+  });
+  tbody.innerHTML = rows.map(function(p){
+    return "<tr>" +
+      '<td><span class="prog">' + p.name + "</span>" +
+        (p.range ? '<span class="range">' + p.range + "</span>" : "") + "</td>" +
+      '<td><span class="cat">' + p.cat + "</span></td>" +
+      '<td class="num"><span class="cpp' + (p.target < 1 ? " low" : "") + '">' + p.target.toFixed(2).replace(/0$/,"") + "¢</span></td>" +
+      '<td class="num">' + p.floor.toFixed(2).replace(/0$/,"") + "¢</td>" +
+      '<td class="num">$' + fmtMoney(p.target * 100) + "</td>" +
+      '<td class="num">$' + fmtMoney(p.target * 1000) + "</td>" +
+      '<td><span class="best">' + p.best + '</span><span class="avoid">' + p.avoid + "</span></td>" +
+      "</tr>";
+  }).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--muted)">没有匹配的计划</td></tr>';
+
+  document.querySelectorAll("#progTable th[data-key]").forEach(function(th){
+    var base = th.getAttribute("data-label") || th.textContent.replace(/[▲▼]/g,"").trim();
+    th.setAttribute("data-label", base);
+    th.innerHTML = base + (th.getAttribute("data-key") === sortKey
+      ? ' <span class="arrow">' + (sortAsc ? "▲" : "▼") + "</span>" : "");
+  });
+}
+document.querySelectorAll("#progTable th[data-key]").forEach(function(th){
+  th.addEventListener("click", function(){
+    var key = th.getAttribute("data-key");
+    if (sortKey === key) { sortAsc = !sortAsc; }
+    else { sortKey = key; sortAsc = (key === "name" || key === "cat"); }
+    renderTable();
+  });
+});
+searchInput.addEventListener("input", renderTable);
+catFilter.addEventListener("change", renderTable);
+renderTable();
+</script>
+</body>
+</html>
